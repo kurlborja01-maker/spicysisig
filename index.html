@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mang Sisig Spicy — Sisig with Rice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0f0e0c">
+  <link rel="icon" href="./mang-sisig-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background & Floating Embers -->
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="embers" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="app-frame">
+    <!-- Persistent Top Header -->
+    <header class="topbar">
+      <a class="brand" href="#home" data-page-link="home">
+        <img class="logo" src="./mang-sisig-logo.webp" alt="Mang Sisig logo" width="64" height="64">
+        <span>MANG SISIG<small>SPICY</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn active" data-page-link="home" aria-current="page">
+          HOME
+        </button>
+        <button type="button" class="nav-btn" data-page-link="menu">
+          MENU
+        </button>
+        <button type="button" class="nav-btn" data-page-link="about">
+          ABOUT
+        </button>
+        <button type="button" class="nav-btn" data-page-link="visit">
+          VISIT US
+        </button>
+      </nav>
+
+      <button class="cart-btn" id="openCart" aria-label="Buksan ang orders">
+        <span class="cart-icon">🛍️</span>
+        <span class="cart-label">Orders</span>
+        <span class="count" id="count">0</span>
+      </button>
+    </header>
+
+    <!-- Main View Stage (one page at a time; overflow within current page only) -->
+    <main class="stage" id="stage">
+
+      <!-- PAGE 1: HOME -->
+      <section class="page active" id="page-home" data-page="home" aria-label="Home">
+        <div class="page-grid home-grid">
+          <div class="hero-copy">
+            <div class="kicker">
+              <span class="kicker-dot"></span>
+              PINAS STREET FOOD • SULIT AT MAANGHANG
+            </div>
+            <h1>INIT SA<br>KAWALI.<span>ANGAS SA<br>LASA.</span></h1>
+            <p class="intro">
+              Mainit-init, malutong, at may saktong sipa ng sili. Sisig with rice sa halagang <strong>₱50 lang</strong>. Tara, kain!
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" data-page-link="menu">
+                ORDER NOW <span class="arrow">→</span>
+              </button>
+              <button type="button" class="btn-ghost" data-page-link="visit">
+                SAAN KAMI HANAPIN
+              </button>
+            </div>
+            <div class="hero-badges">
+              <div class="mini-badge">🔥 Bagong Luto</div>
+              <div class="mini-badge">🍚 Kasama na ang Kanin</div>
+              <div class="mini-badge">🌶️ 3 Antas ng Anghang</div>
+            </div>
+          </div>
+
+          <div class="hero-showcase">
+            <div class="showcase-card" data-page-link="menu" role="button" tabindex="0" aria-label="Pumunta sa Menu">
+              <div class="showcase-img-wrap">
+                <div class="fallback">SISIG WITH RICE<br><small>Sample food photo unavailable offline.</small></div>
+                <img src="./sisig.jpg" data-fallback="https://images.pexels.com/photos/30355484/pexels-photo-30355484.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Sizzling sisig with steamed rice" class="food-photo">
+                <span class="sticker">★ BESTSELLER • ₱50</span>
+              </div>
+              <div class="showcase-caption">
+                <div>
+                  <strong>Sisig with Rice</strong>
+                  <span>Sizzling pork sisig + steamed rice</span>
+                </div>
+                <span class="showcase-go">Umorder →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: MENU / ORDER -->
+      <section class="page" id="page-menu" data-page="menu" aria-label="Menu" hidden>
+        <div class="page-grid menu-grid">
+          <div class="menu-visual">
+            <div class="photo-frame" data-heat="Spicy" id="photoFrame">
+              <div class="fallback">SISIG WITH RICE<br><small>Food photo requires an internet connection.</small></div>
+              <img src="./sisig.jpg" data-fallback="https://images.pexels.com/photos/30355484/pexels-photo-30355484.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Sizzling sisig with steamed rice" id="foodPhoto" class="food-photo">
+              <span class="sticker">★ SIGNATURE MEAL</span>
+              <div class="heat-meter" id="heatMeter">
+                <span>ANGHANG LEVEL:</span>
+                <strong id="heatMeterText">🌶 SPICY (MAY SIPA)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div class="eyebrow">ANG MENU</div>
+            <div class="itemrow">
+              <h2>Sisig with Rice</h2>
+              <div class="price">₱50</div>
+            </div>
+            <p class="desc">Malinamnam na sisig, may sipa ng sili, at mainit na kanin sa bawat order.</p>
+
+            <div class="control-block">
+              <div class="label">PILIIN ANG ANGHANG (SPICE LEVEL)</div>
+              <div class="spices" role="group" aria-label="Spice level">
+                <button type="button" data-spice="Mild" aria-pressed="false">
+                  <span class="sp-title">Mild</span>
+                  <span class="sp-sub">Sakto lang</span>
+                </button>
+                <button type="button" class="active" data-spice="Spicy" aria-pressed="true">
+                  <span class="sp-title">🌶 Spicy</span>
+                  <span class="sp-sub">May sipa</span>
+                </button>
+                <button type="button" data-spice="Extra Hot" aria-pressed="false">
+                  <span class="sp-title">🌶🌶 Extra Hot</span>
+                  <span class="sp-sub">Nagbabaga</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="label">DAGDAG SARAP (ADD-ONS • +₱10 EACH)</div>
+              <div class="addons" role="group" aria-label="Optional add-ons">
+                <button type="button" class="addon-chip" data-addon="Extra Rice" data-price="10" aria-pressed="false">
+                  + Extra Rice <span>₱10</span>
+                </button>
+                <button type="button" class="addon-chip" data-addon="Sunny-Side Egg" data-price="10" aria-pressed="false">
+                  + Egg <span>₱10</span>
+                </button>
+                <button type="button" class="addon-chip" data-addon="Extra Chili Oil" data-price="10" aria-pressed="false">
+                  + Chili Oil <span>₱10</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="actions">
+                <div class="qty">
+                  <button type="button" id="minus" aria-label="Bawasan ang quantity">−</button>
+                  <span id="quantity">1</span>
+                  <button type="button" id="plus" aria-label="Dagdagan ang quantity">+</button>
+                </div>
+                <button type="button" class="add" id="add">ADD ORDER · ₱50</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: ABOUT -->
+      <section class="page" id="page-about" data-page="about" aria-label="About" hidden>
+        <div class="about-layout">
+          <div class="about-header">
+            <div class="eyebrow">TUNGKOL SA AMIN</div>
+            <h2>Solid ang lasa. Sulit ang sarap.</h2>
+            <p class="about-lead">
+              Dito sa Mang Sisig Spicy, bawat hain ay bagong sangag at puno ng linamnam—hatid ang lutong, init, at sipa ng anghang na hanap mo sa abot-kayang halaga.
+            </p>
+          </div>
+
+          <div class="pillars">
+            <article class="pillar-card">
+              <span class="pillar-icon">🔥</span>
+              <h3>Init sa Kawali</h3>
+              <p>Laging bagong sangag at umuusok sa sarap para ramdam ang lutong at linamnam sa unang subo.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-icon">🌶️</span>
+              <h3>Timpladong Anghang</h3>
+              <p>Mula Mild hanggang Extra Hot, ikaw ang bahala kung gaano katindi ang sipa ng sili na gusto mo.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-icon">💸</span>
+              <h3>₱50 Sulit Meal</h3>
+              <p>Busog-meal na swak sa budget ng estudyante, trabahador, at kahit sinong nagke-crave ng sisig.</p>
+            </article>
+          </div>
+
+          <div class="about-cta-bar">
+            <span>Gutom ka na ba? Subukan na ang aming signature Sisig with Rice!</span>
+            <button type="button" class="btn-primary" data-page-link="menu">UMORDER NA · ₱50 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: VISIT US / CONTACT -->
+      <section class="page" id="page-visit" data-page="visit" aria-label="Visit Us" hidden>
+        <div class="about-layout">
+          <div class="about-header">
+            <div class="eyebrow">VISIT &amp; PICKUP</div>
+            <h2>Tara na sa kanto!</h2>
+            <p class="about-lead">
+              Dumaan sa aming street stall para sa bagong lutong Sisig with Rice, o i-copy na ang iyong order bago pumunta.
+            </p>
+          </div>
+
+          <div class="pillars">
+            <article class="pillar-card">
+              <span class="pillar-icon">📍</span>
+              <h3>Lokasyon</h3>
+              <p>Poblacion Street Corner (Malapit sa Plaza at sakayan ng tricycle). Hanapin lang ang pulang karatula!</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-icon">⏰</span>
+              <h3>Oras ng Bukas</h3>
+              <p>Lunes hanggang Sabado • 10:30 AM – 9:30 PM (Mainit hanggang gabi para sa dinner at midnight cravings).</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-icon">📲</span>
+              <h3>Mabilisang Order</h3>
+              <p>Piliin ang order sa Menu page, buksan ang Orders, at pindutin ang <strong>Copy Order Summary</strong> para i-send sa amin.</p>
+            </article>
+          </div>
+
+          <div class="about-cta-bar">
+            <span>Handa na ba ang order mo? Pumunta na sa Menu o tingnan ang iyong Orders.</span>
+            <div class="visit-cta-btns">
+              <button type="button" class="btn-ghost" id="visitOpenBag">TINGNAN ANG ORDERS</button>
+              <button type="button" class="btn-primary" data-page-link="menu">PUMILI SA MENU →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Page Controls & Footer Bar -->
+    <footer class="bottombar">
+      <div class="footer-credit">
+        <span>© Mang Sisig Spicy</span>
+        <span class="sep">•</span>
+        <span>Photo: <a href="https://www.pexels.com/photo/sizzling-sisig-with-steamed-rice-on-hotplate-30355484/" target="_blank" rel="noopener">Mark John Hilario / Pexels</a></span>
+      </div>
+
+      <div class="pager" aria-label="Page navigation">
+        <button type="button" class="pager-arrow" id="prevPage" aria-label="Nakaraang page">‹ Prev</button>
+        <div class="pager-dots" role="group" aria-label="Mga pahina">
+          <button type="button" class="dot active" data-page-link="home" aria-label="Home page"></button>
+          <button type="button" class="dot" data-page-link="menu" aria-label="Menu page"></button>
+          <button type="button" class="dot" data-page-link="about" aria-label="About page"></button>
+          <button type="button" class="dot" data-page-link="visit" aria-label="Visit Us page"></button>
+        </div>
+        <button type="button" class="pager-arrow" id="nextPage" aria-label="Susunod na page">Next ›</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Orders Modal -->
+  <dialog id="bag" aria-labelledby="cartTitle">
+    <div class="modalhead">
+      <div>
+        <span class="eyebrow">ORDER SUMMARY</span>
+        <h2 id="cartTitle">Your Orders</h2>
+      </div>
+      <button type="button" class="close" id="closeCart" aria-label="Isara ang orders">×</button>
+    </div>
+    <div id="lines"></div>
+    <div class="total">
+      <span>Total</span>
+      <span id="total">₱0</span>
+    </div>
+    <button type="button" class="checkout" id="checkout">COPY ORDER SUMMARY</button>
+    <p class="note">Demo ordering interface lamang. Walang aktwal na bayad o order na ipapadala.</p>
+  </dialog>
+
+  <div role="status" class="toast" id="toast" hidden></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
